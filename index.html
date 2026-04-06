@@ -1,0 +1,1464 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="EnsayoPro - La herramienta definitiva para dominar el arte del ensayo. Aprende de forma divertida y interactiva.">
+    <title>EnsayoPro - ¡Domina el Arte del Ensayo!</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Poppins', system-ui, -apple-system, sans-serif;
+            background: #0F0F23;
+            color: white;
+            overflow-x: hidden;
+            line-height: 1.6;
+        }
+
+        /* Animaciones */
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-20px); }
+        }
+
+        @keyframes pulse-glow {
+            0%, 100% { box-shadow: 0 0 20px rgba(255, 107, 53, 0.5); }
+            50% { box-shadow: 0 0 40px rgba(255, 107, 53, 0.8); }
+        }
+
+        @keyframes gradient-shift {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        @keyframes sparkle {
+            0%, 100% { opacity: 1; transform: scale(1); }
+            50% { opacity: 0.5; transform: scale(0.8); }
+        }
+
+        @keyframes slide-up {
+            from { transform: translateY(50px); opacity: 0; }
+            to { transform: translateY(0); opacity: 1; }
+        }
+
+        @keyframes fade-in {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        .animate-float {
+            animation: float 3s ease-in-out infinite;
+        }
+
+        .animate-pulse-glow {
+            animation: pulse-glow 2s ease-in-out infinite;
+        }
+
+        .animate-sparkle {
+            animation: sparkle 1.5s ease-in-out infinite;
+        }
+
+        .animate-slide-up {
+            animation: slide-up 0.6s ease-out forwards;
+        }
+
+        .animate-fade-in {
+            animation: fade-in 0.8s ease-out forwards;
+        }
+
+        /* Gradientes */
+        .gradient-text {
+            background: linear-gradient(90deg, #FF6B35, #FFD23F, #F15BB5, #9B5DE5, #00F5D4);
+            background-size: 300% 300%;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            animation: gradient-shift 4s ease infinite;
+        }
+
+        /* Partículas flotantes */
+        .particles-container {
+            position: fixed;
+            inset: 0;
+            pointer-events: none;
+            overflow: hidden;
+            z-index: 0;
+        }
+
+        .particle {
+            position: absolute;
+            border-radius: 50%;
+            opacity: 0.6;
+        }
+
+        /* Hero Section */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 2rem 1rem;
+            position: relative;
+            background-image: 
+                radial-gradient(circle at 20% 80%, rgba(255, 107, 53, 0.15) 0%, transparent 50%),
+                radial-gradient(circle at 80% 20%, rgba(155, 93, 229, 0.15) 0%, transparent 50%),
+                radial-gradient(circle at 40% 40%, rgba(0, 245, 212, 0.1) 0%, transparent 40%),
+                radial-gradient(circle at 60% 60%, rgba(241, 91, 181, 0.1) 0%, transparent 40%);
+        }
+
+        .hero-content {
+            text-align: center;
+            max-width: 1000px;
+            position: relative;
+            z-index: 10;
+        }
+
+        .logo-container {
+            margin-bottom: 2rem;
+        }
+
+        .logo {
+            width: 180px;
+            height: 180px;
+            animation: float 3s ease-in-out infinite;
+            filter: drop-shadow(0 10px 30px rgba(255, 107, 53, 0.3));
+        }
+
+        .badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 0.5rem 1rem;
+            border-radius: 9999px;
+            background: linear-gradient(90deg, rgba(255, 107, 53, 0.2), rgba(241, 91, 181, 0.2));
+            border: 1px solid rgba(255, 107, 53, 0.3);
+            margin-bottom: 1.5rem;
+            font-size: 0.875rem;
+            font-weight: 500;
+        }
+
+        .badge svg {
+            width: 16px;
+            height: 16px;
+            color: #FFD23F;
+        }
+
+        .hero h1 {
+            font-size: clamp(2.5rem, 8vw, 5rem);
+            font-weight: 900;
+            line-height: 1.1;
+            margin-bottom: 1.5rem;
+        }
+
+        .hero h1 span {
+            display: inline;
+        }
+
+        .hero .subtitle {
+            font-size: clamp(1rem, 2.5vw, 1.25rem);
+            color: rgba(255, 255, 255, 0.8);
+            max-width: 600px;
+            margin: 0 auto 2rem;
+        }
+
+        .hero .subtitle .highlight {
+            color: #FFD23F;
+            font-weight: 700;
+        }
+
+        .btn-container {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1rem;
+            justify-content: center;
+            margin-bottom: 3rem;
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 1rem 2rem;
+            border-radius: 9999px;
+            font-weight: 700;
+            font-size: 1rem;
+            text-decoration: none;
+            transition: all 0.3s ease;
+            cursor: pointer;
+            border: none;
+        }
+
+        .btn-primary {
+            background: linear-gradient(90deg, #FF6B35, #F15BB5);
+            color: white;
+            animation: pulse-glow 2s ease-in-out infinite;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-3px) scale(1.05);
+            box-shadow: 0 15px 40px rgba(255, 107, 53, 0.4);
+        }
+
+        .btn-secondary {
+            background: transparent;
+            color: #00F5D4;
+            border: 2px solid #00F5D4;
+        }
+
+        .btn-secondary:hover {
+            background: rgba(0, 245, 212, 0.1);
+            transform: translateY(-3px);
+        }
+
+        .stats {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 2rem;
+            max-width: 500px;
+            margin: 0 auto;
+        }
+
+        .stat {
+            text-align: center;
+        }
+
+        .stat-icon {
+            width: 24px;
+            height: 24px;
+            margin: 0 auto 0.5rem;
+            color: #FFD23F;
+        }
+
+        .stat-value {
+            font-size: 1.75rem;
+            font-weight: 900;
+            color: white;
+        }
+
+        .stat-label {
+            font-size: 0.75rem;
+            color: rgba(255, 255, 255, 0.6);
+        }
+
+        /* Decoraciones */
+        .decor-circle {
+            position: absolute;
+            border-radius: 50%;
+            opacity: 0.2;
+            animation: float 4s ease-in-out infinite;
+        }
+
+        .decor-1 {
+            width: 120px;
+            height: 120px;
+            background: linear-gradient(135deg, #FF6B35, #FFD23F);
+            top: 10%;
+            left: 5%;
+        }
+
+        .decor-2 {
+            width: 180px;
+            height: 180px;
+            background: linear-gradient(135deg, #9B5DE5, #00F5D4);
+            bottom: 15%;
+            right: 5%;
+            animation-delay: 1s;
+        }
+
+        .decor-3 {
+            width: 80px;
+            height: 80px;
+            background: linear-gradient(135deg, #F15BB5, #FF6B35);
+            top: 50%;
+            left: 15%;
+            animation-delay: 2s;
+        }
+
+        /* Secciones generales */
+        section {
+            padding: 5rem 1rem;
+            position: relative;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+
+        .section-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 0.5rem 1rem;
+            border-radius: 9999px;
+            font-size: 0.875rem;
+            font-weight: 500;
+            margin-bottom: 1rem;
+        }
+
+        .section-title {
+            font-size: clamp(2rem, 5vw, 3.5rem);
+            font-weight: 900;
+            margin-bottom: 1rem;
+        }
+
+        .section-desc {
+            font-size: 1.125rem;
+            color: rgba(255, 255, 255, 0.7);
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        /* Sección ¿Qué es un ensayo? */
+        .what-is {
+            background: linear-gradient(180deg, transparent, rgba(155, 93, 229, 0.05));
+        }
+
+        .what-is .section-badge {
+            background: linear-gradient(90deg, rgba(155, 93, 229, 0.2), rgba(0, 245, 212, 0.2));
+            border: 1px solid rgba(155, 93, 229, 0.3);
+        }
+
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1.5rem;
+            margin-bottom: 3rem;
+        }
+
+        .feature-card {
+            padding: 2rem;
+            border-radius: 1.5rem;
+            text-align: center;
+            transition: all 0.3s ease;
+            cursor: pointer;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .feature-card::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            border-radius: inherit;
+            padding: 2px;
+            background: linear-gradient(135deg, var(--card-color), transparent);
+            -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+            mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+            -webkit-mask-composite: xor;
+            mask-composite: exclude;
+        }
+
+        .feature-card:hover {
+            transform: translateY(-10px);
+        }
+
+        .feature-icon {
+            width: 64px;
+            height: 64px;
+            border-radius: 1rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 1rem;
+            font-size: 2rem;
+        }
+
+        .feature-card h3 {
+            font-size: 1.25rem;
+            font-weight: 700;
+            margin-bottom: 0.75rem;
+        }
+
+        .feature-card p {
+            font-size: 0.9rem;
+            color: rgba(255, 255, 255, 0.7);
+        }
+
+        .quote-box {
+            background: linear-gradient(135deg, rgba(255, 107, 53, 0.1), rgba(155, 93, 229, 0.1), rgba(0, 245, 212, 0.1));
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 1.5rem;
+            padding: 2rem;
+            text-align: center;
+            max-width: 700px;
+            margin: 0 auto;
+        }
+
+        .quote-box p {
+            font-size: 1.5rem;
+            font-weight: 700;
+            font-style: italic;
+            margin-bottom: 1rem;
+        }
+
+        .quote-box .highlight {
+            color: #FFD23F;
+        }
+
+        .quote-author {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5rem;
+            color: rgba(255, 255, 255, 0.6);
+            font-size: 0.9rem;
+        }
+
+        /* Sección Equipo */
+        .team {
+            background: linear-gradient(180deg, rgba(155, 93, 229, 0.05), rgba(255, 107, 53, 0.05));
+        }
+
+        .team .section-badge {
+            background: linear-gradient(90deg, rgba(255, 210, 63, 0.2), rgba(255, 107, 53, 0.2));
+            border: 1px solid rgba(255, 210, 63, 0.3);
+        }
+
+        .team-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .team-card {
+            text-align: center;
+            padding: 1.5rem;
+            border-radius: 1.5rem;
+            transition: all 0.3s ease;
+            cursor: pointer;
+            position: relative;
+        }
+
+        .team-card::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 0;
+            height: 3px;
+            background: var(--card-color);
+            transition: width 0.3s ease;
+            border-radius: 3px;
+        }
+
+        .team-card:hover::after {
+            width: 80%;
+        }
+
+        .team-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .team-avatar {
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2.5rem;
+            margin: 0 auto 1rem;
+            transition: transform 0.3s ease;
+        }
+
+        .team-card:hover .team-avatar {
+            transform: scale(1.1) rotate(5deg);
+        }
+
+        .team-card h3 {
+            font-size: 1.1rem;
+            font-weight: 700;
+            margin-bottom: 0.25rem;
+        }
+
+        .team-role {
+            display: inline-block;
+            padding: 0.25rem 0.75rem;
+            border-radius: 9999px;
+            font-size: 0.75rem;
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+        }
+
+        .team-desc {
+            font-size: 0.8rem;
+            color: rgba(255, 255, 255, 0.6);
+        }
+
+        .team-love {
+            text-align: center;
+            margin-top: 2rem;
+        }
+
+        .team-love-box {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 1rem 1.5rem;
+            background: linear-gradient(90deg, rgba(255, 107, 53, 0.1), rgba(155, 93, 229, 0.1));
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 1rem;
+        }
+
+        .heart {
+            color: #F15BB5;
+            animation: pulse-glow 1.5s ease-in-out infinite;
+        }
+
+        /* Sección Secundaria */
+        .grade {
+            background: linear-gradient(180deg, rgba(255, 107, 53, 0.05), rgba(0, 245, 212, 0.05));
+        }
+
+        .grade .section-badge {
+            background: linear-gradient(90deg, rgba(0, 245, 212, 0.2), rgba(155, 93, 229, 0.2));
+            border: 1px solid rgba(0, 245, 212, 0.3);
+        }
+
+        .grades-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1.5rem;
+            margin-bottom: 2rem;
+        }
+
+        .grade-card {
+            padding: 2rem;
+            border-radius: 1.5rem;
+            text-align: center;
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+
+        .grade-card:hover {
+            transform: translateY(-5px) scale(1.02);
+        }
+
+        .grade-number {
+            width: 60px;
+            height: 60px;
+            border-radius: 1rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            font-weight: 900;
+            margin: 0 auto 1rem;
+            transition: all 0.3s ease;
+        }
+
+        .grade-card:hover .grade-number {
+            transform: scale(1.1) rotate(5deg);
+        }
+
+        .grade-card h3 {
+            font-size: 1.25rem;
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+        }
+
+        .grade-card p {
+            font-size: 0.9rem;
+            color: rgba(255, 255, 255, 0.6);
+        }
+
+        .info-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 1.5rem;
+            margin-bottom: 2rem;
+        }
+
+        .info-card {
+            padding: 1.5rem;
+            border-radius: 1rem;
+            display: flex;
+            gap: 1rem;
+            align-items: flex-start;
+        }
+
+        .info-icon {
+            width: 48px;
+            height: 48px;
+            border-radius: 0.75rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+
+        .info-card h4 {
+            font-size: 1.1rem;
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+        }
+
+        .info-card p {
+            font-size: 0.9rem;
+            color: rgba(255, 255, 255, 0.7);
+        }
+
+        /* Sección DBA */
+        .dba-section {
+            background: linear-gradient(180deg, rgba(255, 107, 53, 0.05), rgba(155, 93, 229, 0.05));
+        }
+
+        .dba-section .section-badge {
+            background: linear-gradient(90deg, rgba(155, 93, 229, 0.2), rgba(0, 245, 212, 0.2));
+            border: 1px solid rgba(155, 93, 229, 0.3);
+        }
+
+        .dba-card {
+            background: linear-gradient(145deg, rgba(155, 93, 229, 0.15), rgba(0, 245, 212, 0.1));
+            border: 2px solid rgba(155, 93, 229, 0.3);
+            border-radius: 2rem;
+            padding: 3rem 2rem;
+            text-align: center;
+            max-width: 900px;
+            margin: 0 auto;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .dba-card::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(155, 93, 229, 0.1) 0%, transparent 70%);
+            animation: float 6s ease-in-out infinite;
+        }
+
+        .dba-icon {
+            width: 100px;
+            height: 100px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, rgba(155, 93, 229, 0.3), rgba(0, 245, 212, 0.3));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 3rem;
+            margin: 0 auto 1.5rem;
+            position: relative;
+            z-index: 1;
+            animation: pulse-glow 3s ease-in-out infinite;
+        }
+
+        .dba-card h3 {
+            font-size: 1.5rem;
+            font-weight: 700;
+            margin-bottom: 1rem;
+            position: relative;
+            z-index: 1;
+        }
+
+        .dba-card .dba-number {
+            display: inline-block;
+            background: linear-gradient(90deg, #9B5DE5, #00F5D4);
+            padding: 0.25rem 1rem;
+            border-radius: 9999px;
+            font-size: 0.875rem;
+            font-weight: 700;
+            margin-bottom: 1rem;
+        }
+
+        .dba-card p {
+            font-size: 1.125rem;
+            color: rgba(255, 255, 255, 0.9);
+            line-height: 1.8;
+            position: relative;
+            z-index: 1;
+            margin-bottom: 1.5rem;
+        }
+
+        .dba-source {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 0.75rem 1.5rem;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 9999px;
+            font-size: 0.875rem;
+            color: rgba(255, 255, 255, 0.7);
+            position: relative;
+            z-index: 1;
+        }
+
+        /* Sección Rúbrica de Actividades */
+        .rubric {
+            background: linear-gradient(180deg, rgba(0, 245, 212, 0.05), rgba(241, 91, 181, 0.05));
+        }
+
+        .rubric .section-badge {
+            background: linear-gradient(90deg, rgba(241, 91, 181, 0.2), rgba(255, 107, 53, 0.2));
+            border: 1px solid rgba(241, 91, 181, 0.3);
+        }
+
+        .activities-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 1.5rem;
+            margin-bottom: 3rem;
+        }
+
+        .activity-card {
+            padding: 2rem;
+            border-radius: 1.5rem;
+            transition: all 0.3s ease;
+            cursor: pointer;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .activity-card::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            border-radius: inherit;
+            padding: 2px;
+            background: linear-gradient(135deg, var(--card-color), transparent);
+            -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+            mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+            -webkit-mask-composite: xor;
+            mask-composite: exclude;
+        }
+
+        .activity-card:hover {
+            transform: translateY(-10px) scale(1.02);
+        }
+
+        .activity-number {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            font-weight: 900;
+            margin-bottom: 1rem;
+        }
+
+        .activity-card h3 {
+            font-size: 1.25rem;
+            font-weight: 700;
+            margin-bottom: 0.75rem;
+        }
+
+        .activity-card p {
+            font-size: 0.9rem;
+            color: rgba(255, 255, 255, 0.7);
+            margin-bottom: 1rem;
+        }
+
+        .activity-meta {
+            display: flex;
+            gap: 1rem;
+            flex-wrap: wrap;
+        }
+
+        .activity-tag {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.25rem;
+            padding: 0.25rem 0.75rem;
+            border-radius: 9999px;
+            font-size: 0.75rem;
+            font-weight: 600;
+        }
+
+        /* Sección Meme */
+        .meme-section {
+            background: linear-gradient(180deg, rgba(241, 91, 181, 0.05), rgba(255, 210, 63, 0.05));
+            text-align: center;
+        }
+
+        .meme-section .section-badge {
+            background: linear-gradient(90deg, rgba(255, 210, 63, 0.2), rgba(255, 107, 53, 0.2));
+            border: 1px solid rgba(255, 210, 63, 0.3);
+        }
+
+        .meme-container {
+            max-width: 500px;
+            margin: 0 auto;
+            border-radius: 1.5rem;
+            overflow: hidden;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+            transition: transform 0.3s ease;
+        }
+
+        .meme-container:hover {
+            transform: scale(1.05) rotate(-2deg);
+        }
+
+        .meme-container img {
+            width: 100%;
+            height: auto;
+            display: block;
+        }
+
+        .meme-caption {
+            margin-top: 1.5rem;
+            font-size: 1.25rem;
+            color: rgba(255, 255, 255, 0.8);
+        }
+
+        .meme-caption .highlight {
+            color: #FFD23F;
+            font-weight: 700;
+        }
+
+        /* CTA Final */
+        .cta-final {
+            text-align: center;
+        }
+
+        .cta-box {
+            background: linear-gradient(135deg, rgba(255, 107, 53, 0.15), rgba(155, 93, 229, 0.15), rgba(0, 245, 212, 0.15));
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 2rem;
+            padding: 3rem 2rem;
+            display: inline-block;
+            max-width: 600px;
+        }
+
+        .cta-box h3 {
+            font-size: 1.75rem;
+            font-weight: 700;
+            margin-bottom: 1rem;
+        }
+
+        .cta-box p {
+            color: rgba(255, 255, 255, 0.7);
+            margin-bottom: 1.5rem;
+        }
+
+        /* Footer */
+        footer {
+            padding: 2rem 1rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .footer-content {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+            gap: 1rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .footer-logo {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+        }
+
+        .footer-logo img {
+            width: 40px;
+            height: 40px;
+        }
+
+        .footer-logo h4 {
+            font-size: 1.25rem;
+            font-weight: 700;
+        }
+
+        .footer-logo p {
+            font-size: 0.75rem;
+            color: rgba(255, 255, 255, 0.6);
+        }
+
+        .footer-right {
+            display: flex;
+            align-items: center;
+            gap: 1.5rem;
+        }
+
+        .footer-copy {
+            font-size: 0.875rem;
+            color: rgba(255, 255, 255, 0.6);
+        }
+
+        .footer-emojis {
+            display: flex;
+            gap: 0.5rem;
+        }
+
+        .footer-emojis span {
+            font-size: 1.25rem;
+            cursor: pointer;
+            transition: transform 0.2s ease;
+        }
+
+        .footer-emojis span:hover {
+            transform: scale(1.2);
+        }
+
+        /* Scrollbar */
+        ::-webkit-scrollbar {
+            width: 10px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: #0F0F23;
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: linear-gradient(180deg, #FF6B35, #9B5DE5);
+            border-radius: 5px;
+        }
+
+        ::-webkit-scrollbar-thumb:hover {
+            background: linear-gradient(180deg, #FFD23F, #F15BB5);
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .stats {
+                gap: 1rem;
+            }
+
+            .features-grid,
+            .team-grid,
+            .grades-grid,
+            .activities-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .info-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .footer-content {
+                flex-direction: column;
+                text-align: center;
+            }
+
+            .decor-circle {
+                display: none;
+            }
+        }
+
+        /* Scroll reveal */
+        .reveal {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.6s ease;
+        }
+
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    </style>
+</head>
+<body>
+    <!-- Partículas flotantes -->
+    <div class="particles-container" id="particles"></div>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="decor-circle decor-1"></div>
+        <div class="decor-circle decor-2"></div>
+        <div class="decor-circle decor-3"></div>
+
+        <div class="hero-content animate-fade-in">
+            <div class="logo-container">
+                <img src="https://cdn-icons-png.flaticon.com/512/2912/2912780.png" alt="EnsayoPro Logo" class="logo">
+            </div>
+
+            <div class="badge">
+                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M5 3v4M3 5h4M6 17v4m-2-2h4m5-16l2.286 6.857L21 12l-5.714 2.143L13 21l-2.286-6.857L5 12l5.714-2.143L13 3z" />
+                </svg>
+                <span>¡Aprende a escribir como un pro!</span>
+            </div>
+
+            <h1>
+                <span class="gradient-text">¡Domina el</span><br>
+                <span>Arte del</span> <span class="gradient-text">Ensayo!</span>
+            </h1>
+
+            <p class="subtitle">
+                Transforma tus ideas en palabras poderosas. 
+                <span class="highlight">¡Escribe, crea y sorprende!</span> 
+                La herramienta definitiva para estudiantes que quieren destacar.
+            </p>
+
+            <div class="btn-container">
+                <button class="btn btn-primary" onclick="document.querySelector('.what-is').scrollIntoView({ behavior: 'smooth' })">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z" />
+                    </svg>
+                    ¡Comienza Ahora!
+                    <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M17 8l4 4m0 0l-4 4m4-4H3" />
+                    </svg>
+                </button>
+                <button class="btn btn-secondary" onclick="alert('¡Próximamente! Estamos preparando la guía completa del ensayo.')">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253" />
+                    </svg>
+                    Ver Guía
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- ¿Qué es un ensayo? -->
+    <section class="what-is">
+        <div class="container">
+            <div class="section-header reveal">
+                <div class="section-badge">
+                    <svg width="16" height="16" fill="none" viewBox="0 0 24 24" stroke="#FFD23F" stroke-width="2">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M5 3v4M3 5h4M6 17v4m-2-2h4m5-16l2.286 6.857L21 12l-5.714 2.143L13 21l-2.286-6.857L5 12l5.714-2.143L13 3z" />
+                    </svg>
+                    <span>¿Qué es un ensayo?</span>
+                </div>
+                <h2 class="section-title">
+                    <span>El Ensayo es como un</span><br>
+                    <span class="gradient-text">Videojuego de Palabras</span>
+                </h2>
+                <p class="section-desc">
+                    Imagina que eres el protagonista de tu propia historia. Cada párrafo es un nivel, 
+                    cada idea es un power-up, y tu conclusión es el jefe final. ¡Vamos a ganar!
+                </p>
+            </div>
+
+            <div class="features-grid">
+                <div class="feature-card reveal" style="--card-color: #FF6B35; background: linear-gradient(145deg, rgba(255, 107, 53, 0.15), rgba(255, 107, 53, 0.05));">
+                    <div class="feature-icon" style="background: rgba(255, 107, 53, 0.2);">🥪</div>
+                    <h3>Estructura Pro</h3>
+                    <p>Introducción, desarrollo y conclusión. ¡Así de fácil! Como armar un sandwich perfecto.</p>
+                </div>
+
+                <div class="feature-card reveal" style="--card-color: #FFD23F; background: linear-gradient(145deg, rgba(255, 210, 63, 0.15), rgba(255, 210, 63, 0.05));">
+                    <div class="feature-icon" style="background: rgba(255, 210, 63, 0.2);">💡</div>
+                    <h3>Ideas Brillantes</h3>
+                    <p>Conecta tus pensamientos como un detective resolviendo un misterio. ¡Cada párrafo es una pista!</p>
+                </div>
+
+                <div class="feature-card reveal" style="--card-color: #9B5DE5; background: linear-gradient(145deg, rgba(155, 93, 229, 0.15), rgba(155, 93, 229, 0.05));">
+                    <div class="feature-icon" style="background: rgba(155, 93, 229, 0.2);">🎯</div>
+                    <h3>Argumentos Sólidos</h3>
+                    <p>Defiende tus ideas como un superhéroe. ¡Tus palabras son tu superpoder!</p>
+                </div>
+
+                <div class="feature-card reveal" style="--card-color: #F15BB5; background: linear-gradient(145deg, rgba(241, 91, 181, 0.15), rgba(241, 91, 181, 0.05));">
+                    <div class="feature-icon" style="background: rgba(241, 91, 181, 0.2);">🔥</div>
+                    <h3>Conclusión Impactante</h3>
+                    <p>Termina con fuerza. ¡Deja a todos con la boca abierta como en un final de película!</p>
+                </div>
+            </div>
+
+            <div class="quote-box reveal">
+                <p>"Escribir un ensayo es como hacer magia con palabras. <span class="highlight">¡Abracadabra, calificación perfecta!</span>"</p>
+                <div class="quote-author">
+                    <svg width="16" height="16" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M15.232 5.232l3.536 3.536m-2.036-5.036a2.5 2.5 0 113.536 3.536L6.5 21.036H3v-3.572L16.732 3.732z" />
+                    </svg>
+                    <span>— EnsayoPro Team</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Equipo -->
+    <section class="team">
+        <div class="container">
+            <div class="section-header reveal">
+                <div class="section-badge">
+                    <svg width="16" height="16" fill="none" viewBox="0 0 24 24" stroke="#FFD23F" stroke-width="2">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M12 4.354a4 4 0 110 5.292M15 21H3v-1a6 6 0 0112 0v1zm0 0h6v-1a6 6 0 00-9-5.197M13 7a4 4 0 11-8 0 4 4 0 018 0z" />
+                    </svg>
+                    <span>Los Creadores</span>
+                </div>
+                <h2 class="section-title">
+                    <span>Nuestro</span> <span class="gradient-text">Equipo de Ensueño</span>
+                </h2>
+                <p class="section-desc">
+                    Somos un grupo de estudiantes apasionados que quieren hacer del ensayo algo divertido y accesible para todos.
+                </p>
+            </div>
+
+            <div class="team-grid">
+                <div class="team-card reveal" style="--card-color: #FF6B35; background: linear-gradient(180deg, rgba(255, 107, 53, 0.15), transparent);">
+                    <div class="team-avatar" style="background: rgba(255, 107, 53, 0.2);">🎨</div>
+                    <h3>Natalia Gutierrez</h3>
+                    <span class="team-role" style="background: rgba(255, 107, 53, 0.2); color: #FF6B35;">Art Director</span>
+                    <p class="team-desc">La maga de los colores y diseños</p>
+                </div>
+
+                <div class="team-card reveal" style="--card-color: #9B5DE5; background: linear-gradient(180deg, rgba(155, 93, 229, 0.15), transparent);">
+                    <div class="team-avatar" style="background: rgba(155, 93, 229, 0.2);">💻</div>
+                    <h3>Alexa</h3>
+                    <span class="team-role" style="background: rgba(155, 93, 229, 0.2); color: #9B5DE5;">Tech Lead</span>
+                    <p class="team-desc">La genio de la tecnología</p>
+                </div>
+
+                <div class="team-card reveal" style="--card-color: #F15BB5; background: linear-gradient(180deg, rgba(241, 91, 181, 0.15), transparent);">
+                    <div class="team-avatar" style="background: rgba(241, 91, 181, 0.2);">📋</div>
+                    <h3>Danna</h3>
+                    <span class="team-role" style="background: rgba(241, 91, 181, 0.2); color: #F15BB5;">Product Manager</span>
+                    <p class="team-desc">La organizadora oficial</p>
+                </div>
+
+                <div class="team-card reveal" style="--card-color: #00F5D4; background: linear-gradient(180deg, rgba(0, 245, 212, 0.15), transparent);">
+                    <div class="team-avatar" style="background: rgba(0, 245, 212, 0.2);">✨</div>
+                    <h3>Jhon</h3>
+                    <span class="team-role" style="background: rgba(0, 245, 212, 0.2); color: #00F5D4;">Product Designer</span>
+                    <p class="team-desc">El creador de experiencias</p>
+                </div>
+
+                <div class="team-card reveal" style="--card-color: #FFD23F; background: linear-gradient(180deg, rgba(255, 210, 63, 0.15), transparent);">
+                    <div class="team-avatar" style="background: rgba(255, 210, 63, 0.2);">⚡</div>
+                    <h3>Alejandro</h3>
+                    <span class="team-role" style="background: rgba(255, 210, 63, 0.2); color: #FFD23F;">Tech Lead</span>
+                    <p class="team-desc">El experto en código</p>
+                </div>
+
+                <div class="team-card reveal" style="--card-color: #00BB9F; background: linear-gradient(180deg, rgba(0, 187, 159, 0.15), transparent);">
+                    <div class="team-avatar" style="background: rgba(0, 187, 159, 0.2);">🗄️</div>
+                    <h3>Carlos</h3>
+                    <span class="team-role" style="background: rgba(0, 187, 159, 0.2); color: #00BB9F;">DBA</span>
+                    <p class="team-desc">El guardián de los datos</p>
+                </div>
+            </div>
+
+            <div class="team-love reveal">
+                <div class="team-love-box">
+                    <span class="heart">❤️</span>
+                    <span>Hecho con <strong style="color: #F15BB5;">mucho amor</strong> para estudiantes como tú</span>
+                    <span class="heart">❤️</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Secundaria -->
+    <section class="grade">
+        <div class="container">
+            <div class="section-header reveal">
+                <div class="section-badge">
+                    <svg width="16" height="16" fill="none" viewBox="0 0 24 24" stroke="#00F5D4" stroke-width="2">
+                        <path d="M12 14l9-5-9-5-9 5 9 5z" />
+                        <path d="M12 14l6.16-3.422a12.083 12.083 0 01.665 6.479A11.952 11.952 0 0012 20.055a11.952 11.952 0 00-6.824-2.998 12.078 12.078 0 01.665-6.479L12 14z" />
+                    </svg>
+                    <span>Nivel Educativo</span>
+                </div>
+                <h2 class="section-title">
+                    <span>Diseñado para</span><br>
+                    <span class="gradient-text">Secundaria</span>
+                </h2>
+                <p class="section-desc">
+                    Este proyecto está especialmente pensado para estudiantes de secundaria 
+                    que quieren dominar el arte del ensayo de manera divertida y efectiva.
+                </p>
+            </div>
+
+            <div class="grades-grid">
+                <div class="grade-card reveal" style="background: linear-gradient(145deg, rgba(255, 107, 53, 0.15), rgba(255, 107, 53, 0.05)); border: 1px solid rgba(255, 107, 53, 0.2);">
+                    <div class="grade-number" style="background: rgba(255, 107, 53, 0.2); color: #FF6B35;">1°</div>
+                    <h3>Primer Año</h3>
+                    <p>Los fundamentos del ensayo</p>
+                </div>
+
+                <div class="grade-card reveal" style="background: linear-gradient(145deg, rgba(255, 210, 63, 0.15), rgba(255, 210, 63, 0.05)); border: 1px solid rgba(255, 210, 63, 0.2);">
+                    <div class="grade-number" style="background: rgba(255, 210, 63, 0.2); color: #FFD23F;">2°</div>
+                    <h3>Segundo Año</h3>
+                    <p>Desarrollando argumentos</p>
+                </div>
+
+                <div class="grade-card reveal" style="background: linear-gradient(145deg, rgba(155, 93, 229, 0.15), rgba(155, 93, 229, 0.05)); border: 1px solid rgba(155, 93, 229, 0.2);">
+                    <div class="grade-number" style="background: rgba(155, 93, 229, 0.2); color: #9B5DE5;">3°</div>
+                    <h3>Tercer Año</h3>
+                    <p>Ensayos más complejos</p>
+                </div>
+            </div>
+
+            <div class="info-grid">
+                <div class="info-card reveal" style="background: linear-gradient(135deg, rgba(255, 107, 53, 0.1), rgba(241, 91, 181, 0.1)); border: 1px solid rgba(255, 107, 53, 0.2);">
+                    <div class="info-icon" style="background: rgba(255, 107, 53, 0.2);">
+                        <svg width="24" height="24" fill="none" viewBox="0 0 24 24" stroke="#FF6B35" stroke-width="2">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
+                        </svg>
+                    </div>
+                    <div>
+                        <h4>Objetivo Principal</h4>
+                        <p>Ayudar a estudiantes de secundaria a comprender y dominar la estructura del ensayo de manera interactiva y divertida.</p>
+                    </div>
+                </div>
+
+                <div class="info-card reveal" style="background: linear-gradient(135deg, rgba(0, 245, 212, 0.1), rgba(155, 93, 229, 0.1)); border: 1px solid rgba(0, 245, 212, 0.2);">
+                    <div class="info-icon" style="background: rgba(0, 245, 212, 0.2);">
+                        <svg width="24" height="24" fill="none" viewBox="0 0 24 24" stroke="#00F5D4" stroke-width="2">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253" />
+                        </svg>
+                    </div>
+                    <div>
+                        <h4>Contenido Incluido</h4>
+                        <p>Guías paso a paso, ejemplos prácticos, tips de redacción y ejercicios interactivos para practicar.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- DBA - Derechos Básicos de Aprendizaje -->
+    <section class="dba-section">
+        <div class="container">
+            <div class="section-header reveal">
+                <div class="section-badge">
+                    <svg width="16" height="16" fill="none" viewBox="0 0 24 24" stroke="#9B5DE5" stroke-width="2">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253" />
+                    </svg>
+                    <span>Ministerio de Educación Nacional - Colombia</span>
+                </div>
+                <h2 class="section-title">
+                    <span>Derechos Básicos de</span><br>
+                    <span class="gradient-text">Aprendizaje (DBA)</span>
+                </h2>
+                <p class="section-desc">
+                    Este proyecto se alinea con los DBA de Lengua Castellana establecidos 
+                    por el Ministerio de Educación Nacional de Colombia.
+                </p>
+            </div>
+
+            <div class="dba-card reveal">
+                <div class="dba-icon">📚</div>
+                <span class="dba-number">DBA #4 - Grado 10°</span>
+                <h3>Lengua Castellana</h3>
+                <p>
+                    <strong>"Produce textos escritos que respondan a necesidades específicas de comunicación, 
+                    a procedimientos sistemáticos de elaboración y que establezcan nexos intertextuales 
+                    y extratextuales."</strong>
+                </p>
+                <p style="font-size: 1rem; color: rgba(255, 255, 255, 0.7);">
+                    Este DBA se enfoca en la producción de textos argumentativos como el <strong>ensayo</strong>, 
+                    donde los estudiantes deben organizar sus ideas de manera coherente, utilizar 
+                    conectores lógicos y establecer relaciones entre diferentes fuentes de información.
+                </p>
+                <div class="dba-source">
+                    <svg width="16" height="16" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4" />
+                    </svg>
+                    <span>Fuente: Ministerio de Educación Nacional de Colombia</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Rúbrica de Actividades -->
+    <section class="rubric">
+        <div class="container">
+            <div class="section-header reveal">
+                <div class="section-badge">
+                    <svg width="16" height="16" fill="none" viewBox="0 0 24 24" stroke="#F15BB5" stroke-width="2">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-6 9l2 2 4-4" />
+                    </svg>
+                    <span>Rúbrica de Aprendizaje</span>
+                </div>
+                <h2 class="section-title">
+                    <span>Actividades para</span><br>
+                    <span class="gradient-text">Desarrollar tu Ensayo</span>
+                </h2>
+                <p class="section-desc">
+                    Sigue estas 5 actividades prácticas para convertirte en un maestro del ensayo. 
+                    ¡Cada una te acerca más a la perfección!
+                </p>
+            </div>
+
+            <div class="activities-grid">
+                <div class="activity-card reveal" style="--card-color: #FF6B35; background: linear-gradient(145deg, rgba(255, 107, 53, 0.15), rgba(255, 107, 53, 0.05));">
+                    <div class="activity-number" style="background: rgba(255, 107, 53, 0.2); color: #FF6B35;">1</div>
+                    <h3>🧠 Lluvia de Ideas</h3>
+                    <p>Antes de escribir, anota todos los pensamientos relacionados con tu tema. No filtres nada, ¡deja fluir la creatividad!</p>
+                    <div class="activity-meta">
+                        <span class="activity-tag" style="background: rgba(255, 107, 53, 0.2); color: #FF6B35;">⏱️ 15 min</span>
+                        <span class="activity-tag" style="background: rgba(255, 107, 53, 0.2); color: #FF6B35;">📝 Individual</span>
+                    </div>
+                </div>
+
+                <div class="activity-card reveal" style="--card-color: #FFD23F; background: linear-gradient(145deg, rgba(255, 210, 63, 0.15), rgba(255, 210, 63, 0.05));">
+                    <div class="activity-number" style="background: rgba(255, 210, 63, 0.2); color: #FFD23F;">2</div>
+                    <h3>🗺️ Crea tu Mapa Mental</h3>
+                    <p>Organiza tus ideas en un diagrama visual. Conecta conceptos relacionados y encuentra el hilo conductor de tu ensayo.</p>
+                    <div class="activity-meta">
+                        <span class="activity-tag" style="background: rgba(255, 210, 63, 0.2); color: #FFD23F;">⏱️ 20 min</span>
+                        <span class="activity-tag" style="background: rgba(255, 210, 63, 0.2); color: #FFD23F;">🎨 Creativo</span>
+                    </div>
+                </div>
+
+                <div class="activity-card reveal" style="--card-color: #9B5DE5; background: linear-gradient(145deg, rgba(155, 93, 229, 0.15), rgba(155, 93, 229, 0.05));">
+                    <div class="activity-number" style="background: rgba(155, 93, 229, 0.2); color: #9B5DE5;">3</div>
+                    <h3>✍️ Redacta tu Tesis</h3>
+                    <p>Escribe tu idea principal en una oración clara y concisa. Esta será la brújula que guíe todo tu ensayo.</p>
+                    <div class="activity-meta">
+                        <span class="activity-tag" style="background: rgba(155, 93, 229, 0.2); color: #9B5DE5;">⏱️ 10 min</span>
+                        <span class="activity-tag" style="background: rgba(155, 93, 229, 0.2); color: #9B5DE5;">🎯 Enfoque</span>
+                    </div>
+                </div>
+
+                <div class="activity-card reveal" style="--card-color: #00F5D4; background: linear-gradient(145deg, rgba(0, 245, 212, 0.15), rgba(0, 245, 212, 0.05));">
+                    <div class="activity-number" style="background: rgba(0, 245, 212, 0.2); color: #00F5D4;">4</div>
+                    <h3>🔍 Busca Evidencias</h3>
+                    <p>Investiga datos, ejemplos y citas que respalden tus argumentos. ¡Un buen ensayo necesita pruebas sólidas!</p>
+                    <div class="activity-meta">
+                        <span class="activity-tag" style="background: rgba(0, 245, 212, 0.2); color: #00F5D4;">⏱️ 30 min</span>
+                        <span class="activity-tag" style="background: rgba(0, 245, 212, 0.2); color: #00F5D4;">📚 Investigación</span>
+                    </div>
+                </div>
+
+                <div class="activity-card reveal" style="--card-color: #F15BB5; background: linear-gradient(145deg, rgba(241, 91, 181, 0.15), rgba(241, 91, 181, 0.05));">
+                    <div class="activity-number" style="background: rgba(241, 91, 181, 0.2); color: #F15BB5;">5</div>
+                    <h3>🎤 Practica tu Conclusión</h3>
+                    <p>Lee tu conclusión en voz alta. Debe sonar impactante y dejar una impresión duradera en el lector.</p>
+                    <div class="activity-meta">
+                        <span class="activity-tag" style="background: rgba(241, 91, 181, 0.2); color: #F15BB5;">⏱️ 10 min</span>
+                        <span class="activity-tag" style="background: rgba(241, 91, 181, 0.2); color: #F15BB5;">🎭 Oral</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="quote-box reveal">
+                <p>"La práctica hace al maestro. <span class="highlight">¡Completa estas 5 actividades y serás un pro!</span>"</p>
+                <div class="quote-author">
+                    <svg width="16" height="16" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M14.828 14.828a4 4 0 01-5.656 0M9 10h.01M15 10h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+                    </svg>
+                    <span>— Tip EnsayoPro</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Sección Meme -->
+    <section class="meme-section">
+        <div class="container">
+            <div class="section-header reveal">
+                <div class="section-badge">
+                    <svg width="16" height="16" fill="none" viewBox="0 0 24 24" stroke="#FFD23F" stroke-width="2">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M14.828 14.828a4 4 0 01-5.656 0M9 10h.01M15 10h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+                    </svg>
+                    <span>Momento Divertido</span>
+                </div>
+                <h2 class="section-title">
+                    <span>¿Te Identificas?</span><br>
+                    <span class="gradient-text">¡Nosotros También!</span>
+                </h2>
+                <p class="section-desc">
+                    A veces escribir ensayos puede ser un desafío, pero con EnsayoPro ¡todo es más fácil!
+                </p>
+            </div>
+
+            <div class="meme-container reveal">
+                <img src="https://images.unsplash.com/photo-1503676260728-1c00da094a0b?w=500&h=500&fit=crop" alt="Meme sobre ensayos">
+            </div>
+
+            <p class="meme-caption reveal">
+                <span class="highlight">¡No te preocupes!</span> Con nuestra guía paso a paso, 
+                escribir ensayos será pan comido 🍞✨
+            </p>
+        </div>
+    </section>
+
+    <!-- CTA Final -->
+    <section class="cta-final">
+        <div class="container">
+            <div class="cta-box reveal">
+                <h3>¿Listo para convertirte en un <span class="gradient-text">Pro del Ensayo?</span></h3>
+                <p>Únete a miles de estudiantes que ya están escribiendo como expertos.</p>
+                <button class="btn btn-primary" onclick="document.querySelector('.hero').scrollIntoView({ behavior: 'smooth' })">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M5 3v4M3 5h4M6 17v4m-2-2h4m5-16l2.286 6.857L21 12l-5.714 2.143L13 21l-2.286-6.857L5 12l5.714-2.143L13 3z" />
+                    </svg>
+                    ¡Comienza Tu Aventura!
+                    <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M17 8l4 4m0 0l-4 4m4-4H3" />
+                    </svg>
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-content">
+            <div class="footer-logo">
+                <img src="https://cdn-icons-png.flaticon.com/512/2912/2912780.png" alt="EnsayoPro">
+                <div>
+                    <h4>EnsayoPro</h4>
+                    <p>Domina el arte de escribir</p>
+                </div>
+            </div>
+            <div class="footer-right">
+                <span class="footer-copy">© 2024 EnsayoPro Team</span>
+                <div class="footer-emojis">
+                    <span>🎨</span>
+                    <span>💻</span>
+                    <span>📋</span>
+                    <span>✨</span>
+                    <span>⚡</span>
+                    <span>🗄️</span>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Generar partículas flotantes
+        const particlesContainer = document.getElementById('particles');
+        const colors = ['#FF6B35', '#FFD23F', '#9B5DE5', '#00F5D4', '#F15BB5'];
+        
+        for (let i = 0; i < 20; i++) {
+            const particle = document.createElement('div');
+            particle.className = 'particle animate-sparkle';
+            particle.style.left = Math.random() * 100 + '%';
+            particle.style.top = Math.random() * 100 + '%';
+            particle.style.width = (4 + Math.random() * 8) + 'px';
+            particle.style.height = particle.style.width;
+            particle.style.backgroundColor = colors[Math.floor(Math.random() * colors.length)];
+            particle.style.animationDelay = Math.random() * 5 + 's';
+            particle.style.animationDuration = (3 + Math.random() * 4) + 's';
+            particlesContainer.appendChild(particle);
+        }
+
+        // Scroll reveal
+        const revealElements = document.querySelectorAll('.reveal');
+        
+        const revealOnScroll = () => {
+            revealElements.forEach(element => {
+                const elementTop = element.getBoundingClientRect().top;
+                const windowHeight = window.innerHeight;
+                
+                if (elementTop < windowHeight - 100) {
+                    element.classList.add('active');
+                }
+            });
+        };
+
+        window.addEventListener('scroll', revealOnScroll);
+        window.addEventListener('load', revealOnScroll);
+    </script>
+</body>
+</html>
